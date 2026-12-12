@@ -31,8 +31,8 @@
         "locator": "Zenodo preprint v1, Theorem 1.1 on p. 2, proof in Section 7 on p. 21",
         "path": "README.md",
         "prior_credit": "Brown and Zudilin obtained earlier rational approximations. Aabir Fauzan supplied a written proof. Moritz Firsching formalized the irrationality result in Lean.",
-        "revision": "ecc822b5514eb658bec036e15d4e71dccdb99181",
-        "sha256": "340fa7dc00aec7228fec8993674f804e3fa498b0104780bb30249a6066d027d8"
+        "revision": "263c48109f186ee57c882c0122321b6a93f72bbb",
+        "sha256": "75b783edb9c9d42b54cc777be6bbb9ffedcdc3d265f1422e8d6b1fd7e8bfc3f2"
       },
       "state": "preparing",
       "target_digest": "44619897727173d18ae3831d62f7f24d1fb6dea3f55358b5266a2cdf5329ba3a"

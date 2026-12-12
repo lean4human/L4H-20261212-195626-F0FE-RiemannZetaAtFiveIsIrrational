@@ -24,6 +24,30 @@
           "value": "该命题可独立判定五处的取值是否为有理数。"
         }
       },
+      "review": {
+        "boundary_cases": "The argument five is in the half-plane of absolute convergence and away from the pole at one. The natural-number-indexed Lean series has a zero term at index zero because inverse at zero is zero, so removing that term gives the series starting at one.",
+        "correspondence": {
+          "conclusion": "The target asserts that there is a real number x whose complex image is the zeta value at five and which is outside the image of the rationals in the reals.",
+          "correspondence": "The series at five is real and its complex image equals Mathlib’s riemannZeta at five. The embedding of the reals into the complexes is injective, so any witness is exactly that real value, and its irrationality is equivalent to the theorem in the source.",
+          "definitions": "For the real argument five the Riemann zeta function agrees with the absolutely convergent series over positive integers of their reciprocal fifth powers. The target uses the analytic function on complex numbers and the standard embedding of the real series value.",
+          "hypotheses": "The theorem has no free parameters or hypotheses. The Dirichlet series formula applies because the real part of the complex numeral five is greater than one.",
+          "reviewer": "site-review-7h__YL-7FzjBEzneHxfm8FiHKJyqpcBcvcS_L7tYXLE",
+          "scope": "The statement concerns the single value at five. Fauzan’s Corollary 1.2 on an irrationality exponent and the separate Formal Conjectures statement for every larger odd argument fall outside Theorem 1.1.",
+          "source_statement": "Fauzan’s Zenodo preprint v1, dated 17 September 2026, states on printed page 2 in Theorem 1.1 that the number ζ(5) is irrational. The fixed Formal Conjectures entry RiemannZetaValues.irrational_five states the same single-value proposition."
+        },
+        "dependencies": "The frozen target uses Mathlib. The comparison uses the Mathlib Dirichlet-series identity at a natural argument greater than one and the real-to-complex cast of a convergent sum. Firsching’s proof of irrationality additionally uses the integer-polynomial criterion, the eventual positive quadratic decay estimate and Chebyshev’s prime-number-theorem asymptotic via the pinned PrimeNumberTheoremAnd package.",
+        "domains": "The function argument and result are complex. The witness is real, and irrationality excludes every rational number under the rational-to-real cast.",
+        "evidence": {
+          "audit_sha256": "8002c915d6fdd4cdf5c6ea597f556027da6eb3807dbc757272ffa991361704f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d42e6c0d62a60365c2741280673787cc02bd3f702324004eda0e304d4ca4d1c3"
+        },
+        "nonvacuity": "The Dirichlet series supplies a unique candidate independently of the irrationality assertion. Every rational representation has a positive denominator, so the proof can multiply by its power and use the positive-integer lower bound.",
+        "preparer": "site-publication-263c48109f186ee57c882c0122321b6a93f72bbb",
+        "reviewer": "site-review-7h__YL-7FzjBEzneHxfm8FiHKJyqpcBcvcS_L7tYXLE",
+        "source_sha256": "75b783edb9c9d42b54cc777be6bbb9ffedcdc3d265f1422e8d6b1fd7e8bfc3f2",
+        "target_digest": "44619897727173d18ae3831d62f7f24d1fb6dea3f55358b5266a2cdf5329ba3a"
+      },
       "source": {
         "authors": [
           "Aabir Fauzan"
@@ -34,7 +58,7 @@
         "revision": "263c48109f186ee57c882c0122321b6a93f72bbb",
         "sha256": "75b783edb9c9d42b54cc777be6bbb9ffedcdc3d265f1422e8d6b1fd7e8bfc3f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44619897727173d18ae3831d62f7f24d1fb6dea3f55358b5266a2cdf5329ba3a"
     }
   }

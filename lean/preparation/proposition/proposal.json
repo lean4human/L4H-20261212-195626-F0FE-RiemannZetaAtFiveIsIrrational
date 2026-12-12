@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The number $\\zeta(5)$ is irrational.",
+      "id": "en-statement",
+      "lean_fragment": "∃ x : ℝ, Irrational x ∧ riemannZeta (5 : ℂ) = (x : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\zeta$ is the Riemann zeta function. The value is real and given by $\\sum_{m=1}^\\infty m^{-5}$.",
+      "id": "en-definition",
+      "lean_fragment": "riemannZeta (5 : ℂ) = (x : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\zeta(5)$ 是无理数。",
+      "id": "zh-statement",
+      "lean_fragment": "∃ x : ℝ, Irrational x ∧ riemannZeta (5 : ℂ) = (x : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\zeta$ 是黎曼 ζ 函数。该处取值为实数，由 $\\sum_{m=1}^\\infty m^{-5}$ 给出。",
+      "id": "zh-definition",
+      "lean_fragment": "riemannZeta (5 : ℂ) = (x : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-263c48109f186ee57c882c0122321b6a93f72bbb",
+  "reading": {
+    "en": {
+      "contribution": "This entry records the theorem for the value of the Riemann zeta function at five and identifies the real number represented by the complex function at that input.",
+      "credit": "Francis Brown and Wadim Zudilin obtained earlier rational approximations. Aabir Fauzan gave the written proof. Moritz Firsching formalized the result in Lean.",
+      "motivation": "The irrationality of single odd zeta values is a central question in number theory. Establishing the value at five settles a specific case that earlier results about sets of odd zeta values left undecided.",
+      "statement": "The number $\\zeta(5)$ is irrational.",
+      "title": "Irrationality of the Riemann zeta function at five"
+    },
+    "zh": {
+      "contribution": "本条目记录黎曼泽塔函数在五处的无理性定理，并明确该复值函数在此处所代表的实数。",
+      "credit": "弗朗西斯·布朗和瓦季姆·祖迪林先前给出了有理逼近。阿比尔·福赞给出书面证明。莫里茨·菲尔申用 Lean 形式化了这一结论。",
+      "motivation": "逐个判定奇整数处的泽塔值是否为无理数，是数论中的基本问题。证明五处取值的无理性，解答了此前关于一组奇整数取值的定理尚未判定的一个具体情形。",
+      "statement": "$\\zeta(5)$ 是无理数。",
+      "title": "黎曼泽塔函数在五处的无理性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-195626-F0FE-RiemannZetaAtFiveIsIrrational",
+  "review_scope": {
+    "boundary_cases": "The argument five is in the half-plane of absolute convergence and away from the pole at one. The natural-number-indexed Lean series has a zero term at index zero because inverse at zero is zero, so removing that term gives the series starting at one.",
+    "correspondence": {
+      "conclusion": "The target asserts that there is a real number x whose complex image is the zeta value at five and which is outside the image of the rationals in the reals.",
+      "correspondence": "The series at five is real and its complex image equals Mathlib’s riemannZeta at five. The embedding of the reals into the complexes is injective, so any witness is exactly that real value, and its irrationality is equivalent to the theorem in the source.",
+      "definitions": "For the real argument five the Riemann zeta function agrees with the absolutely convergent series over positive integers of their reciprocal fifth powers. The target uses the analytic function on complex numbers and the standard embedding of the real series value.",
+      "hypotheses": "The theorem has no free parameters or hypotheses. The Dirichlet series formula applies because the real part of the complex numeral five is greater than one.",
+      "reviewer": "site-review-7h__YL-7FzjBEzneHxfm8FiHKJyqpcBcvcS_L7tYXLE",
+      "scope": "The statement concerns the single value at five. Fauzan’s Corollary 1.2 on an irrationality exponent and the separate Formal Conjectures statement for every larger odd argument fall outside Theorem 1.1.",
+      "source_statement": "Fauzan’s Zenodo preprint v1, dated 17 September 2026, states on printed page 2 in Theorem 1.1 that the number ζ(5) is irrational. The fixed Formal Conjectures entry RiemannZetaValues.irrational_five states the same single-value proposition."
+    },
+    "dependencies": "The frozen target uses Mathlib. The comparison uses the Mathlib Dirichlet-series identity at a natural argument greater than one and the real-to-complex cast of a convergent sum. Firsching’s proof of irrationality additionally uses the integer-polynomial criterion, the eventual positive quadratic decay estimate and Chebyshev’s prime-number-theorem asymptotic via the pinned PrimeNumberTheoremAnd package.",
+    "domains": "The function argument and result are complex. The witness is real, and irrationality excludes every rational number under the rational-to-real cast.",
+    "nonvacuity": "The Dirichlet series supplies a unique candidate independently of the irrationality assertion. Every rational representation has a positive denominator, so the proof can multiply by its power and use the positive-integer lower bound.",
+    "preparer": "site-publication-263c48109f186ee57c882c0122321b6a93f72bbb",
+    "reviewer": "site-review-7h__YL-7FzjBEzneHxfm8FiHKJyqpcBcvcS_L7tYXLE",
+    "source_sha256": "75b783edb9c9d42b54cc777be6bbb9ffedcdc3d265f1422e8d6b1fd7e8bfc3f2",
+    "target_digest": "44619897727173d18ae3831d62f7f24d1fb6dea3f55358b5266a2cdf5329ba3a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aabir Fauzan"
+    ],
+    "locator": "Zenodo preprint v1, Theorem 1.1 on p. 2, proof in Section 7 on p. 21",
+    "path": "README.md",
+    "prior_credit": "Brown and Zudilin obtained earlier rational approximations. Aabir Fauzan supplied a written proof. Moritz Firsching formalized the irrationality result in Lean.",
+    "revision": "263c48109f186ee57c882c0122321b6a93f72bbb",
+    "sha256": "75b783edb9c9d42b54cc777be6bbb9ffedcdc3d265f1422e8d6b1fd7e8bfc3f2"
+  },
+  "source_digest": "75b783edb9c9d42b54cc777be6bbb9ffedcdc3d265f1422e8d6b1fd7e8bfc3f2",
+  "sources": {
+    "README.md": {
+      "sha256": "75b783edb9c9d42b54cc777be6bbb9ffedcdc3d265f1422e8d6b1fd7e8bfc3f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ x : ℝ, Irrational x ∧ riemannZeta (5 : ℂ) = (x : ℂ)\n)\n",
+    "state": "preparing",
+    "target_digest": "44619897727173d18ae3831d62f7f24d1fb6dea3f55358b5266a2cdf5329ba3a"
+  },
+  "target_id": "proposition"
+}

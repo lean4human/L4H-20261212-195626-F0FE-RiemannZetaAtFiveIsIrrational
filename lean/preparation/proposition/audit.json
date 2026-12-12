@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Five lies strictly above the threshold one for the Dirichlet-series formula and is distinct from the pole at one.",
+      "clause": "en-statement",
+      "conclusion": "Injectivity of the real-to-complex embedding forces the witness to equal the real zeta value at five, so its irrationality is exactly the conclusion in Theorem 1.1.",
+      "definitions": "Mathlib’s Irrational x means there is no rational number whose real cast equals x.",
+      "dependencies": "The correspondence uses the Mathlib Dirichlet-series identity and injectivity of Complex.ofReal. The fixed proof supplies the required witness as Apery.zeta5 with proofs of irrationality and equality.",
+      "hypotheses": "The numeral five is fixed, and the theorem places no conditions on a user-supplied parameter.",
+      "nonvacuity": "The convergent series provides a real representative before irrationality is considered, and rationality of that representative would make the existential assertion false.",
+      "quantifiers": "The source gives a closed assertion about five, and the existential quantifier binds only the real representative of that fixed zeta value.",
+      "scope_and_credit": "Fauzan’s Theorem 1.1 concerns the single value at five and Firsching’s Apery.irrational_five establishes that same single-value proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source starts indexing at one. In Apery.zeta5 the natural-number index includes zero, whose summand vanishes because division by zero is zero in Lean’s fields.",
+      "clause": "en-definition",
+      "conclusion": "The cast of the real series equals the complex zeta value at five, as expressed by the equality conjunct.",
+      "definitions": "Mathlib’s riemannZeta is the complex Riemann zeta function, and the series with summand 1 divided by m to the fifth power is real.",
+      "dependencies": "Mathlib’s zeta_nat_eq_tsum_of_gt_one at five and Complex.ofReal_tsum, together with the usual cast rules for powers and division, give Apery.riemannZeta_five.",
+      "hypotheses": "The series formula requires real part greater than one, which holds at five, and the reciprocal fifth powers form a convergent p-series.",
+      "nonvacuity": "The absolutely convergent series determines a real number, and injectivity of the cast determines a unique representative satisfying the equality.",
+      "quantifiers": "The summation index runs over positive integers and the variable x in the target represents the sum of that fixed series.",
+      "scope_and_credit": "The series identifies only the value at five, and Firsching’s Apery.riemannZeta_five supplies this identification in the fixed proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input is five, so the pole at one and the use of analytic continuation outside the half-plane of convergence do not affect the identification.",
+      "clause": "zh-statement",
+      "conclusion": "If the witness in the target is irrational then the real value at five is irrational by injectivity, and if the real value at five is irrational it provides the witness.",
+      "definitions": "Irrationality is exclusion from the image of the rationals in the reals, and the cast in the equality embeds the real witness into the complexes.",
+      "dependencies": "The real series identifies the witness, and the fixed proof pairs Apery.irrational_zeta5 with the equality Apery.riemannZeta_five.",
+      "hypotheses": "The Chinese assertion is unconditional, and the Lean target contains no implication or hypothesis.",
+      "nonvacuity": "Equality with the actual zeta value fixes the witness, so choosing an arbitrary unrelated irrational real number cannot establish the target.",
+      "quantifiers": "The Chinese sentence fixes the argument at five, and the Lean existential binds a real witness for its value.",
+      "scope_and_credit": "The Chinese statement expresses Fauzan’s Theorem 1.1 at five, which is the case formalized by Firsching in Apery.irrational_five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The written series has first term one and no zero denominator. The totalized Lean formulation includes an extra zero summand, and deleting it preserves the sum.",
+      "clause": "zh-definition",
+      "conclusion": "The equality with the cast of x expresses the real-valuedness asserted by the Chinese definition, and Apery.riemannZeta_five identifies x with the series.",
+      "definitions": "The real reciprocal-power series named in Chinese gives the standard Dirichlet-series value whose complex cast equals Mathlib’s riemannZeta at five.",
+      "dependencies": "Mathlib supplies the complex Dirichlet-series identity at five and the commutation of Complex.ofReal with the real series, which are the inputs to Firsching’s bridge lemma.",
+      "hypotheses": "The real part of five exceeds one, which gives absolute convergence and licenses the argument-five specialization of the Dirichlet-series theorem.",
+      "nonvacuity": "The real series converges and its cast supplies an actual value satisfying the equality, so the statement describes the zeta value used in the source.",
+      "quantifiers": "The summation in the Chinese definition ranges over all positive integers, and its exponent is fixed at five.",
+      "scope_and_credit": "This definition identifies the value in Fauzan’s theorem, and Firsching’s bridge treats the corresponding real-to-complex equality at the single argument five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d42e6c0d62a60365c2741280673787cc02bd3f702324004eda0e304d4ca4d1c3",
+  "repository": "lean4human/L4H-20261212-195626-F0FE-RiemannZetaAtFiveIsIrrational",
+  "reviewer_operation": "site-review-7h__YL-7FzjBEzneHxfm8FiHKJyqpcBcvcS_L7tYXLE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed catalogue statement RiemannZetaValues.irrational_five and Fauzan’s Theorem 1.1 on printed page 2 both assert the irrationality of the value at five. The proof in Section 7 on printed page 21 uses Theorem 2.1 with K equal to 40n and M equal to 200. The integer polynomial has degree 37n, and its value at ζ(5) is positive and bounded by exp(−139n²/5) for large n. If ζ(5) equals a/b with integers a and b and b positive, then multiplying by b raised to 37n gives a positive integer whose upper bound tends to zero. The degree comes from the Vandermonde calculation in (2.9), positivity from Proposition 2.2, integrality and normalization growth from Section 5, and the real bound from Proposition 6.3. The fixed Lean proof obtains a positive quadratic decay rate using its own normalization, and the same denominator-clearing argument applies for any such positive rate. The equality of the complex value with the cast of the real series gives exactly the real witness in the frozen target. Both languages give the full single-value assertion and its definition.",
+  "source_digest": "75b783edb9c9d42b54cc777be6bbb9ffedcdc3d265f1422e8d6b1fd7e8bfc3f2",
+  "target_id": "proposition"
+}

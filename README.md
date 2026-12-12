@@ -1,3 +1,19 @@
+# Irrationality of the Riemann zeta function at five
+
+## Original statement
+
+The number $\zeta(5)$ is irrational.
+
+## Source or original work
+
+Aabir Fauzan, Zenodo preprint version one, Theorem 1.1 and its proof in Section 7.
+
+## Definitions and assumptions
+
+$\zeta$ is the Riemann zeta function. The value is real and given by $\sum_{m=1}^\infty m^{-5}$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
